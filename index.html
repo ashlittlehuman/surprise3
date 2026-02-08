@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Propose Day</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(to bottom, #fff5f7 0%, #ffead2 100%);
+            --text-color: #d63384;
+            --accent-pink: #ff8fa3;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevents scrollbars from hearts */
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Container for the content */
+        .container {
+            z-index: 10;
+        }
+
+        /* Mascot Styling */
+        .mascot {
+            width: 150px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        /* Main Heading */
+        h1 {
+            color: var(--text-color);
+            font-size: 2.5rem;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        /* Subtext */
+        p {
+            color: var(--accent-pink);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Loading Dots Animation */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        /* Falling Hearts Background */
+        .heart {
+            position: absolute;
+            color: var(--accent-pink);
+            font-size: 15px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        /* Keyframes */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <img src="https://cdn-icons-png.flaticon.com/512/2663/2663067.png" alt="Cute Dinosaur" class="mascot">
+        
+        <h1>Happy Propose Day!!</h1>
+        <p>Loading Something Special For You!</p>
+
+        <div class="dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <div>
+            <a href="123.html"> SURPRISE FOR YOUU</a>
+        </div>
+    </div>
+
+    <script>
+        // Generate falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            heart.style.opacity = Math.random();
+            
+            document.getElementById('hearts-container').appendChild(heart);
+
+            // Remove heart after animation finishes
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Create hearts at intervals
+        setInterval(createHeart, 300);
+
+        // Optional: Redirect after "loading"
+        setTimeout(() => {
+            // alert("The surprise is ready!"); 
+            // window.location.href = "surprise.html";
+        }, 5000);
+    </script>
+</body>
+</html>
